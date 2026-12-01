@@ -1,0 +1,41 @@
+---
+// Bottom call bar on phones (R-209): after the first screen, full width, hidden while #contacts is on screen.
+// The page keeps a bottom padding for it, so it never covers text or prices (I-206). Without JS it simply stays visible.
+// Parked state = [inert] set by src/scripts/page.ts (no CSS-only hidden state).
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+---
+<div class="callbar" data-callbar data-rec="R-209,GA-R002">
+  <a class="callbar__btn" href={`tel:${phones.main.tel}`}>
+    <Icon name="phone" />
+    Подзвонити <span class="visually-hidden">{phones.main.display}</span>
+  </a>
+</div>
+
+<style>
+  .callbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-bar);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-accent);
+    transition: transform 300ms var(--ease-out);
+  }
+  .callbar__btn {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+    height: var(--bar-h); width: 100%;
+    color: var(--color-accent-ink); font-weight: 700; text-decoration: none; white-space: nowrap;
+    transition: background-color var(--dur-hover) var(--ease-out);
+  }
+  .callbar__btn:active { background: var(--color-field); }
+  .callbar__btn :global(.icon) { width: 20px; height: 20px; }
+  .callbar__btn:focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: -4px; }
+  /* The script sets [inert] while the bar is parked (hero or contacts on screen): out of tab order, slid below the edge. */
+  .callbar[inert] { transform: translateY(100%); }
+
+  @media (min-width: 1024px) {
+    .callbar { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .callbar { transition: none; }
+    .callbar[inert] { transform: translateY(100%); }
+  }
+</style>

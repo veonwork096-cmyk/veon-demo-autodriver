@@ -1,0 +1,28 @@
+---
+// Client logo (C-009), inlined from public/logo-horizontal.svg so it follows the base path and can turn light on the green field.
+// tone="brand" keeps the original colours (tokens --logo-mark / --logo-sub); tone="light" paints it with currentColor.
+import fs from "node:fs";
+import path from "node:path";
+
+interface Props { tone?: "brand" | "light"; class?: string; label?: string; }
+const { tone = "brand", class: cls, label = "E-driver, автошкола" } = Astro.props;
+
+const raw = fs.readFileSync(path.join(process.cwd(), "public", "logo-horizontal.svg"), "utf8");
+const inner = raw
+  .replace(/^[\s\S]*?<svg[^>]*>/, "")
+  .replace(/<\/svg>\s*$/, "")
+  // The 4px outer stroke on the letter E (a mask) is invisible at header size and is dropped.
+  .replace(/<mask[\s\S]*?<\/mask>/g, "")
+  .replace(/<path[^>]*mask="[^"]*"[^>]*\/>/g, "")
+  .replace(/fill="#0F9736"/gi, 'class="logo__mark"')
+  .replace(/fill="#0D663A"/gi, 'class="logo__sub"');
+---
+<svg class:list={["logo", `logo--${tone}`, cls]} viewBox="0 76 1600 360" role="img" aria-label={label} focusable="false" set:html={inner} />
+
+<style>
+  .logo { display: block; width: auto; }
+  .logo :global(.logo__mark) { fill: var(--logo-mark); }
+  .logo :global(.logo__sub) { fill: var(--logo-sub); }
+  .logo--light { color: var(--color-field-ink); }
+  .logo--light :global(.logo__mark), .logo--light :global(.logo__sub) { fill: currentColor; }
+</style>

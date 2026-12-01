@@ -1,0 +1,46 @@
+---
+// school — trust through facts without numbers (C-003): no «Високі показники», no «Багаторічний досвід», no icons.
+// Full-width well: the green has grown since the hero. Texts: client's own (home.html, block «Чому обирають» and FAQ).
+import Section from "./Section.astro";
+const facts = [
+  { term: "Інструктори", desc: "Атестовані викладачі та майстри з великим практичним досвідом." },
+  { term: "Автопарк", desc: "Авто з механічною (МКПП) та автоматичною (АКПП) коробкою передач." },
+  { term: "Графік", desc: "Ранкові, вечірні групи та групи вихідного дня." },
+  { term: "Класи", desc: "Мультимедійні тренажери, актуальні схеми, онлайн-кабінет." },
+];
+---
+<Section id="school" class="school">
+  <div class="container grid school__grid">
+    <div class="school__lead">
+      <h2 class="school__title">Механіка чи автомат — обираєте ви</h2>
+      <p class="school__claim">Кожен учень може обрати бажаний тип трансмісії.</p>
+      <p class="school__text">Практичне заняття триває 60 хвилин і призначається на зручний для вас час.</p>
+    </div>
+    <dl class="school__facts">
+      {facts.map((f) => (
+        <div class="fact">
+          <dt>{f.term}</dt>
+          <dd>{f.desc}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .school { background: var(--color-well); padding-block: var(--space-7); }
+  .school__grid { row-gap: var(--space-6); }
+  .school__title { font-size: var(--fs-h2); line-height: 1; }
+  .school__claim { margin-top: var(--space-5); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: var(--lh-head); }
+  .school__text { margin-top: var(--space-3); max-width: 40ch; color: var(--color-text-muted); }
+  .fact { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-top: 1px solid var(--color-text-muted); }
+  .fact:last-child { border-bottom: 1px solid var(--color-text-muted); }
+  .fact dt { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: var(--lh-head); }
+
+  @media (min-width: 1024px) {
+    .school { padding-block: var(--space-9); }
+    .school__lead { grid-column: 1 / span 6; }
+    .school__facts { grid-column: 7 / span 6; }
+    .fact { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--gutter); align-items: baseline; padding-block: var(--space-5); }
+  }
+</style>

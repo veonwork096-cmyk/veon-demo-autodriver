@@ -1,0 +1,177 @@
+---
+// courses — all directions in one block (R-211), known price high on the page (R-205), only category B (R-203).
+// Weight of the head = importance of the direction. Rows, not cards. On phones «Що входить» is an accordion (aria-expanded).
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, FUTURE_NOTE } from "../data/site";
+
+const tel = `tel:${phones.main.tel}`;
+const rows = [
+  {
+    id: "lessons",
+    title: "Разові уроки",
+    weight: 600,
+    lead: "Для тих, хто вже має посвідчення. Практичне заняття 60 хв на МКПП або АКПП.",
+    listLabel: "Для кого",
+    items: ["Є посвідчення, але є страх", "Довга перерва", "Складні маневри", "Перед іспитом у ТСЦ"],
+  },
+  {
+    id: "online",
+    title: "Онлайн-теорія",
+    weight: 600,
+    lead: "Теоретичний курс ПДР з будь-якого пристрою. Вартість і старт групи — за телефоном.",
+    listLabel: "Що входить",
+    items: ["Живий чат з викладачем", "Записи лекцій", "Офіційний сертифікат"],
+  },
+  {
+    id: "advokat",
+    title: "Адвокат на іспит",
+    weight: 600,
+    lead: "Адвокатський супровід на практичному іспиті в ТСЦ МВС.",
+    listLabel: "",
+    items: [],
+  },
+  {
+    id: "corp",
+    title: "Корпоративне навчання",
+    weight: 400,
+    lead: "Навчання водіння для працівників компаній. Умови — за телефоном.",
+    listLabel: "",
+    items: [],
+  },
+];
+---
+<Section id="courses" rec="R-205,R-211,R-203,SEO-R004" class="courses">
+  <div class="container">
+    <div class="courses__head">
+      <h2 class="courses__title">Повний курс, разовий урок чи онлайн</h2>
+      <p class="courses__call">
+        Вартість і старт груп — за телефоном
+        <a class="link" href={tel} data-rec="R-202">Подзвонити{" "}<span class="nums">{phones.main.display}</span></a>
+      </p>
+    </div>
+
+    <article class="grid main-course" aria-labelledby="full-title" data-rec="R-205">
+      <div class="main-course__body">
+        <h3 class="main-course__name" id="full-title">Повний курс B</h3>
+        <p class="main-course__offer">Теорія — 0 грн при оплаті практики</p>
+        <ul class="main-course__list">
+          <li>Теоретичний курс: очно в класі або дистанційно онлайн</li>
+          <li>Реєстрація в базі НАІС МВС і документи для іспиту в ТСЦ</li>
+          <li>Індивідуальні заняття з інструктором на МКПП або АКПП</li>
+          <li>Паливо та амортизація авто включені у вартість занять</li>
+        </ul>
+        <p class="gap-note" data-rec="R-205">Вартість повного курсу — уточнюйте телефоном</p>
+        <div class="row-actions">
+          <FutureLink note={FUTURE_NOTE}>Детальніше</FutureLink>
+        </div>
+      </div>
+      <div class="main-course__price" data-rec="R-205,GA-R002">
+        <p class="price__label" id="price-label">Практичне заняття</p>
+        <p class="price nums">800<span class="price__cur" aria-hidden="true"> ₴</span><span class="visually-hidden"> гривень</span></p>
+        <p class="price__note">за 60 хв на МКПП — ціна одного заняття, не всього курсу</p>
+      </div>
+    </article>
+
+    <ul class="rows" data-rec="R-211">
+      {rows.map((r) => (
+        <li class="row" id={r.id}>
+          <h3 class="row__name" style={`--w:${r.weight}`}>{r.title}</h3>
+          <div class="row__body">
+            <p class="row__lead">{r.lead}</p>
+            {r.items.length > 0 && (
+              <div class="acc" data-acc>
+                <button class="acc__toggle" type="button" aria-expanded="false" aria-controls={`${r.id}-panel`} hidden>
+                  <span>{r.listLabel}</span>
+                  <svg class="acc__chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="acc__panel" id={`${r.id}-panel`}>
+                  <p class="acc__label">{r.listLabel}</p>
+                  <ul class="row__list">
+                    {r.items.map((it) => <li>{it}</li>)}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
+          <div class="row-actions row__actions">
+            <FutureLink note={FUTURE_NOTE}>Детальніше</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .courses { padding-block: 0 var(--space-8); }
+  .courses__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .courses__title { font-size: var(--fs-h2); line-height: 1; }
+  .courses__call { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-4); font-size: var(--fs-body); }
+
+  /* The main course on the well */
+  .main-course { background: var(--color-well); padding: var(--space-5) var(--space-5) var(--space-6); row-gap: var(--space-5); border-radius: var(--radius); }
+  .price {
+    font-family: var(--font-display); font-weight: 800; font-size: var(--fs-figure); line-height: 0.9;
+    color: var(--color-text); white-space: nowrap;
+  }
+  .price__cur { font-weight: 500; font-size: 0.55em; }
+  .main-course__price { border-top: 1px solid var(--color-text-muted); padding-top: var(--space-5); }
+  .price__label { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: var(--lh-head); color: var(--color-text); margin-bottom: var(--space-2); }
+  .price__note { margin-top: var(--space-3); color: var(--color-text); font-size: var(--fs-body); max-width: 26ch; }
+  .main-course__name { font-size: var(--fs-h3); font-weight: 800; line-height: var(--lh-head); }
+  .main-course__offer { margin-top: var(--space-2); font-size: var(--fs-lead); font-weight: 700; color: var(--color-field); }
+  .main-course__list { margin-top: var(--space-4); display: grid; gap: var(--space-2); }
+  .main-course__list li, .row__list li { padding-left: var(--space-5); position: relative; }
+  .main-course__list li::before, .row__list li::before {
+    content: ""; position: absolute; left: 0; top: 0.75em; width: var(--space-3); height: 1px; background: var(--color-text-muted);
+  }
+  .gap-note {
+    margin-top: var(--space-5); padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--color-text-muted); border-radius: var(--radius);
+    font-size: var(--fs-small); color: var(--color-text);
+  }
+  .row-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); margin-top: var(--space-3); }
+
+  /* The other directions: rows on hairlines */
+  .rows { margin-top: var(--space-6); }
+  .row { display: grid; gap: var(--space-3); padding-block: var(--space-5); border-top: var(--rule); }
+  .row:last-child { border-bottom: var(--rule); }
+  .row__name { font-size: var(--fs-h3); font-weight: var(--w); line-height: var(--lh-head); }
+  .row__lead { max-width: 52ch; }
+  .acc__label { font-weight: 700; font-size: var(--fs-small); margin-top: var(--space-3); margin-bottom: var(--space-2); }
+  .row__list { display: grid; gap: var(--space-1); }
+  .row__actions { margin-top: 0; }
+
+  /* Phone: accordion, only when scripts run (content stays visible without JS) */
+  .acc__toggle {
+    display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; margin-top: var(--space-2); padding: 0;
+    background: none; border: 0; color: var(--color-text); font: 700 var(--fs-small)/1 var(--font-body); cursor: pointer;
+  }
+  .acc__chev { transition: transform var(--dur-hover) var(--ease-out); }
+  .acc__toggle[aria-expanded="true"] .acc__chev { transform: rotate(180deg); }
+  :global(.js) .acc__toggle:not([hidden]) + .acc__panel .acc__label { display: none; }
+  :global(.js) .acc__toggle[aria-expanded="false"] + .acc__panel { display: none; }
+  :global(.js) .acc__toggle[aria-expanded="true"] + .acc__panel { animation: acc-in var(--dur-hover) var(--ease-out); }
+  @keyframes acc-in { from { opacity: 0; transform: translateY(calc(-1 * var(--space-1))); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 1024px) {
+    .courses { padding-block: 0 var(--space-9); }
+    .courses__head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--gutter); align-items: end; margin-bottom: var(--space-7); }
+    .courses__call { justify-content: flex-end; }
+    .main-course { padding: var(--space-6) var(--space-6) var(--space-6); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .main-course__body { grid-column: 1 / span 7; grid-row: 1; }
+    .main-course__price { grid-column: 9 / span 4; grid-row: 1; align-self: start; border-top: 0; padding-top: 0; padding-left: var(--space-5); border-left: 1px solid var(--color-text-muted); }
+    .rows { margin-top: var(--space-7); }
+    .row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; padding-block: var(--space-6); }
+    .row__name { grid-column: 1 / span 4; }
+    .row__body { grid-column: 5 / span 5; }
+    .row__actions { grid-column: 10 / span 3; justify-content: flex-end; }
+    .acc__toggle { display: none !important; }
+    :global(.js) .acc__toggle + .acc__panel { display: block !important; animation: none !important; }
+    :global(.js) .acc__toggle + .acc__panel .acc__label { display: block !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .acc__toggle[aria-expanded="true"] + .acc__panel { animation: none; }
+  }
+</style>

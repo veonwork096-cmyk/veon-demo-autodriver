@@ -1,0 +1,60 @@
+---
+// Homepage of the E-driver demo (design/concept.md, ux/demo-home.md). Only this page exists in the demo.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Route from "../components/Route.astro";
+import Courses from "../components/Courses.astro";
+import School from "../components/School.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { phones, socials } from "../data/site";
+
+const title = "Автошкола у Львові на Сихові: курси водіння B | E-driver";
+const description = "Права категорії B на Сихові: теорія 0 грн при оплаті практики, практика 800 ₴ / 60 хв (МКПП). Просп. Червоної Калини, 77. Тел. (075) 437-20-21.";
+
+// SEO-R003: DrivingSchool + Offer for the one confirmed price. No openingHours until the client confirms them (R-208).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "DrivingSchool",
+  name: "Автошкола E-driver",
+  description: "Автошкола категорії B у Львові, Сихівський район.",
+  telephone: [phones.main.tel, phones.mainAlt.tel, phones.branch.tel, phones.branchAlt.tel],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "просп. Червоної Калини, 77, кв.143",
+    addressLocality: "Львів",
+    addressCountry: "UA",
+  },
+  areaServed: "Сихівський район, Львів",
+  sameAs: socials.map((s) => s.url),
+  makesOffer: {
+    "@type": "Offer",
+    name: "Практичне заняття з водіння, 60 хв (МКПП)",
+    price: "800",
+    priceCurrency: "UAH",
+  },
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Route />
+  <Courses />
+  <School />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/page.ts";
+</script>
+
+<style is:global>
+  @media (max-width: 1023.98px) {
+    body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+  }
+</style>

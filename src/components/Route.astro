@@ -1,0 +1,71 @@
+---
+// route — signature «Сходи впевненості»: six steps, each one heavier (300 → 800) and one column further right from 1024 px.
+// Documents sit in the free lower-left triangle (columns 1–3 beside steps 4–6). Texts: client's own (home.html, C-012).
+import Section from "./Section.astro";
+import { steps, documents } from "../data/site";
+---
+<Section id="route" rec="R-212" class="route">
+  <div class="container">
+    <h2 class="route__title" id="route-title">Шість кроків до посвідчення водія</h2>
+    <div class="grid route__ladder">
+      <ol class="route__steps" aria-labelledby="route-title">
+        {steps.map((s, i) => (
+          <li class="step" style={`--n:${i + 1}; --w:${300 + i * 100}; --wm:${400 + i * 100}; --reveal-delay:${i * 60}ms`} data-reveal>
+            <span class="step__num nums" aria-hidden="true">{i + 1}</span>
+            <div class="step__body">
+              <h3 class="step__title">{s.title}</h3>
+              <p class="step__text">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <aside class="route__docs" aria-labelledby="docs-title">
+        <h3 class="route__docs-title" id="docs-title">Необхідні документи</h3>
+        <ul>
+          {documents.map((d) => <li>{d}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .route { padding-block: var(--space-7) var(--space-8); }
+  .route__title { font-size: var(--fs-h2); line-height: 1; font-weight: 700; margin-bottom: var(--space-6); }
+  .route__ladder { row-gap: var(--space-6); }
+  .route__steps { display: grid; }
+
+  .step {
+    display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--space-4); align-items: start;
+    padding-block: var(--space-5); border-top: var(--rule);
+  }
+  .step:last-child { border-bottom: var(--rule); }
+  .step__num {
+    font-family: var(--font-display); font-weight: var(--wm); font-size: 4rem; line-height: 0.8;
+    color: var(--color-text);
+  }
+  .step__title { font-weight: var(--wm); font-size: 1.875rem; color: var(--color-text); line-height: var(--lh-head); margin-bottom: var(--space-2); }
+  .step__text { color: var(--color-text-muted); max-width: 46ch; }
+  .step:last-child .step__num, .step:last-child .step__title { color: var(--color-accent); }
+
+  .route__docs-title { font-size: var(--fs-h3); font-weight: 600; line-height: var(--lh-head); margin-bottom: var(--space-3); }
+  .route__docs li { padding-block: var(--space-2); border-bottom: var(--rule); }
+  .route__docs li:first-child { border-top: var(--rule); }
+
+  @media (min-width: 1024px) {
+    .route { padding-block: var(--space-7) var(--space-10); }
+    .route__title { margin-bottom: var(--space-6); }
+    .step__num, .step__title { font-weight: var(--w); }
+    .step__title { font-size: var(--fs-h3); }
+    .route__ladder { grid-template-rows: repeat(6, auto); row-gap: 0; }
+    .route__steps { grid-column: 1 / -1; grid-row: 1 / span 6; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+    .step {
+      grid-column: var(--n) / span 7; grid-row: var(--n);
+      grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: var(--space-5);
+      border-bottom: 0;
+    }
+    .step:last-child { border-bottom: var(--rule); }
+    .step__num { font-size: 6rem; }
+    .route__docs { grid-column: 1 / span 3; grid-row: 4 / span 3; align-self: end; padding-right: var(--space-4); }
+  }
+</style>

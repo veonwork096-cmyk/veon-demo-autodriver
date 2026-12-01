@@ -1,0 +1,124 @@
+---
+// Sticky header in one row (R-201). Desktop: logo, 4 anchors, the number as text (no second filled button).
+// Phone: logo, outlined call button 44×44, «Меню» (native <details>, works without JS; JS adds Esc / outside click / close on anchor).
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { nav, phones, socials } from "../data/site";
+---
+<header class="header" data-header data-rec="R-201,R-215">
+  <div class="container header__row">
+    <a class="header__logo" href="#top" aria-label="E-driver, автошкола: на початок сторінки">
+      <Logo label="E-driver, автошкола" />
+    </a>
+
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="header__phone nums" href={`tel:${phones.main.tel}`}>{phones.main.display}</a>
+
+    <div class="header__mobile">
+      <a class="header__call" href={`tel:${phones.main.tel}`} data-rec="R-202">
+        <Icon name="phone" />
+        <span class="visually-hidden">Подзвонити {phones.main.display}</span>
+      </a>
+      <details class="menu" data-menu>
+        <summary class="menu__toggle">
+          <Icon name="menu" class="menu__icon-open" />
+          <Icon name="close" class="menu__icon-close" />
+          <span>Меню</span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__links">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <ul class="menu__phones">
+            <li><a class="nums" href={`tel:${phones.main.tel}`}>{phones.main.display}</a></li>
+            <li><a class="nums" href={`tel:${phones.mainAlt.tel}`}>{phones.mainAlt.display}</a></li>
+          </ul>
+          <ul class="menu__socials">
+            {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: var(--z-header);
+    background: var(--color-bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-hover) var(--ease-out);
+  }
+  :global(.js) .header.is-scrolled { border-bottom-color: var(--color-rule); }
+  .header__row { display: flex; align-items: center; gap: var(--space-5); min-height: var(--header-h); }
+  .header__logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+  .header__logo :global(.logo) { height: 36px; }
+
+  .header__nav, .header__phone { display: none; }
+
+  .header__mobile { display: flex; align-items: center; gap: var(--space-2); }
+  .header__call {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border: 1px solid var(--color-accent); border-radius: var(--radius);
+    color: var(--color-accent);
+    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+  }
+  .header__call:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+  .header__call :global(.icon) { width: 22px; height: 22px; }
+
+  .menu__toggle {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    min-height: 44px; padding: 0 var(--space-2);
+    font-weight: 700; cursor: pointer; list-style: none; border-radius: var(--radius);
+  }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__toggle :global(.icon) { width: 22px; height: 22px; }
+  .menu__toggle :global(.menu__icon-close), .menu[open] .menu__toggle :global(.menu__icon-open) { display: none; }
+  .menu[open] .menu__toggle :global(.menu__icon-close) { display: block; }
+  .menu__panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+    padding: var(--space-5) var(--margin) var(--space-6);
+    background: var(--color-surface); border-bottom: 1px solid var(--color-rule);
+    display: grid; gap: var(--space-5);
+  }
+  .menu__links a {
+    display: flex; align-items: center; min-height: 52px;
+    font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1; white-space: nowrap;
+    text-decoration: none; border-bottom: 1px solid var(--color-rule);
+  }
+  .menu__phones a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--font-display); font-weight: 800; font-size: var(--fs-h3); color: var(--color-accent); text-decoration: none; white-space: nowrap;
+  }
+  .menu__socials { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  .menu__socials a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (min-width: 1024px) {
+    .header__mobile { display: none; }
+    .header__logo :global(.logo) { height: 40px; }
+    .header__nav { display: block; }
+    .header__nav ul { display: flex; gap: var(--space-5); }
+    .header__nav a {
+      display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap;
+      text-decoration: none; font-size: var(--fs-small);
+      background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 calc(100% - 10px);
+      transition: background-size var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+    }
+    .header__nav a:hover { color: var(--color-accent); background-size: 100% 1px; }
+    .header__phone {
+      display: inline-flex; align-items: center; min-height: 44px; margin-left: var(--space-5);
+      font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1;
+      color: var(--color-accent); text-decoration: none; white-space: nowrap;
+      transition: color var(--dur-hover) var(--ease-out);
+    }
+    .header__phone:hover { color: var(--color-field); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+// Light footer (concept §5): logo, «На сторінці» / «Скоро на сайті», labelled numbers, socials, address.
+// «Вакансії» only here (R-215, I-214). Future pages are FutureLink, never links to the current site.
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phones, socials, address, FUTURE_NOTE } from "../data/site";
+const future = ["Відгуки", "Публікації", "Вакансії", "Інструктори та автопарк", "Корпоративне навчання", "Публічний договір (оферта)", "Політика конфіденційності"];
+---
+<footer class="footer" data-rec="R-215,S-R005">
+  <div class="container grid footer__grid">
+    <div class="footer__brand">
+      <a class="footer__logo" href="#top" aria-label="E-driver, автошкола: на початок сторінки"><Logo /></a>
+      <p>Автошкола E-driver, Львів</p>
+      <p class="footer__addr">{address.full}</p>
+    </div>
+    <nav class="footer__col" aria-labelledby="f-page">
+      <h2 class="footer__head" id="f-page">На сторінці</h2>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="footer__col">
+      <h2 class="footer__head">Скоро на сайті</h2>
+      <ul>{future.map((f) => <li><FutureLink note={FUTURE_NOTE}>{f}</FutureLink></li>)}</ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="footer__head">Звʼязок</h2>
+      <dl class="footer__phones">
+        <dt>Загальний</dt>
+        <dd><a class="nums" href={`tel:${phones.main.tel}`}>{phones.main.display}</a></dd>
+        <dd><a class="nums" href={`tel:${phones.mainAlt.tel}`}>{phones.mainAlt.display}</a></dd>
+        <dt>Філія Сихів</dt>
+        <dd><a class="nums" href={`tel:${phones.branch.tel}`}>{phones.branch.display}</a></dd>
+        <dd><a class="nums" href={`tel:${phones.branchAlt.tel}`}>{phones.branchAlt.display}</a></dd>
+      </dl>
+      <ul class="footer__socials">
+        {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__base">
+    <p>© 2026 Автошкола E-driver</p>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--space-7) var(--space-5); border-top: var(--rule); font-size: var(--fs-small); }
+  .footer__grid { row-gap: var(--space-6); }
+  .footer__logo { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: var(--space-3); }
+  .footer__logo :global(.logo) { height: 44px; }
+  .footer__addr { color: var(--color-text-muted); max-width: 28ch; }
+  .footer__head { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 700; margin-bottom: var(--space-2); }
+  .footer__col a, .footer__col :global(.future-link) { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 0.2em; }
+  .footer__col a:hover { color: var(--color-accent); text-decoration-thickness: 2px; }
+  .footer__phones dt { margin-top: var(--space-2); color: var(--color-text-muted); }
+  .footer__phones dt:first-child { margin-top: 0; }
+  .footer__phones a { font-weight: 700; }
+  .footer__socials { display: flex; flex-wrap: wrap; column-gap: var(--space-4); margin-top: var(--space-3); }
+  .footer__base { margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--rule); color: var(--color-text-muted); }
+
+  @media (min-width: 640px) {
+    .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .footer { padding-block: var(--space-8) var(--space-5); }
+    .footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .footer__brand { grid-column: 1 / span 4; }
+    .footer__grid > :nth-child(2) { grid-column: 5 / span 2; }
+    .footer__grid > :nth-child(3) { grid-column: 7 / span 3; }
+    .footer__grid > :nth-child(4) { grid-column: 10 / span 3; }
+  }
+</style>
